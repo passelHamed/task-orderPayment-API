@@ -1,0 +1,142 @@
+    {
+    "info": {
+        "name": "Order & Payment Management API",
+        "description": "Full API for Orders, Payments, and Authentication using Laravel and JWT.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+        "name": "User Registration",
+        "request": {
+            "method": "POST",
+            "header": [
+            { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+            "mode": "raw",
+            "raw": "{\n  \"name\": \"passel hamed\",\n  \"email\": \"passelhamed50@gmail.com\",\n  \"password\": \"123456789\",\n  \"password_confirmation\": \"123456789\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/auth/register", "host": ["{{base_url}}"], "path": ["api","auth","register"] }
+        }
+        },
+        {
+        "name": "User Login",
+        "request": {
+            "method": "POST",
+            "header": [
+            { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+            "mode": "raw",
+            "raw": "{\n  \"email\": \"passelhamed50@gmail.com\",\n  \"password\": \"123456789\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/auth/login", "host": ["{{base_url}}"], "path": ["api","auth","login"] }
+        }
+        },
+        {
+        "name": "Get Authenticated User",
+        "request": {
+            "method": "GET",
+            "header": [
+            { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/me", "host": ["{{base_url}}"], "path": ["api","me"] }
+        }
+        },
+        {
+        "name": "Create Order",
+        "request": {
+            "method": "POST",
+            "header": [
+            { "key": "Authorization", "value": "Bearer {{token}}" },
+            { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+            "mode": "raw",
+            "raw": "{\n  \"products\": [\n    {\n      \"product_name\": \"Product 1\",\n      \"quantity\": 2,\n      \"price\": 50\n    },\n    {\n      \"product_name\": \"Product 2\",\n      \"quantity\": 1,\n      \"price\": 100\n    }\n  ]\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/orders", "host": ["{{base_url}}"], "path": ["api","orders"] }
+        }
+        },
+        {
+        "name": "List Orders",
+        "request": {
+            "method": "GET",
+            "header": [
+            { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/orders", "host": ["{{base_url}}"], "path": ["api","orders"] }
+        }
+        },
+        {
+        "name": "View Single Order",
+        "request": {
+            "method": "GET",
+            "header": [
+            { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/orders/{{order_uuid}}", "host": ["{{base_url}}"], "path": ["api","orders","{{order_uuid}}"] }
+        }
+        },
+        {
+        "name": "Update Order",
+        "request": {
+            "method": "PUT",
+            "header": [
+            { "key": "Authorization", "value": "Bearer {{token}}" },
+            { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+            "mode": "raw",
+            "raw": "{\n  \"status\": \"confirmed\",\n  \"products\": [\n    {\n      \"product_name\": \"Updated Product\",\n      \"quantity\": 3,\n      \"price\": 75\n    }\n  ]\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/orders/{{order_uuid}}", "host": ["{{base_url}}"], "path": ["api","orders","{{order_uuid}}"] }
+        }
+        },
+        {
+        "name": "Delete Order",
+        "request": {
+            "method": "DELETE",
+            "header": [
+            { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/orders/{{order_uuid}}", "host": ["{{base_url}}"], "path": ["api","orders","{{order_uuid}}"] }
+        }
+        },
+        {
+        "name": "Process Payment",
+        "request": {
+            "method": "POST",
+            "header": [
+            { "key": "Authorization", "value": "Bearer {{token}}" },
+            { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+            "mode": "raw",
+            "raw": "{\n  \"payment_method\": \"credit_card\",\n  \"simulate_success\": true,\n  \"meta\": {\n    \"gateway\": \"stripe\",\n    \"card_number\": \"4242424242424242\",\n    \"expiry\": \"12/25\",\n    \"cvc\": \"123\"\n  }\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/orders/{{order_uuid}}/payments", "host": ["{{base_url}}"], "path": ["api","orders","{{order_uuid}}","payments"] }
+        }
+        },
+        {
+        "name": "List Payments for Order",
+        "request": {
+            "method": "GET",
+            "header": [
+            { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/orders/{{order_uuid}}/payments", "host": ["{{base_url}}"], "path": ["api","orders","{{order_uuid}}","payments"] }
+        }
+        },
+        {
+        "name": "List All Payments",
+        "request": {
+            "method": "GET",
+            "header": [
+            { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/payments", "host": ["{{base_url}}"], "path": ["api","payments"] }
+        }
+        }
+    ]
+    }
